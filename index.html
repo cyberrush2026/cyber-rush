@@ -1,0 +1,2593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBER RUSH | Seguridad Informática</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    background:#01040a;
+    color:#fff;
+    font-family:Arial,Helvetica,sans-serif;
+    overflow:hidden;
+}
+
+#game{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+    background:#020712;
+}
+
+/* =====================================================
+   FONDO ANIMADO
+===================================================== */
+
+#background{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:0;
+}
+
+#backgroundDark{
+    position:absolute;
+    inset:0;
+    z-index:1;
+    background:
+        radial-gradient(
+            circle at center,
+            transparent 5%,
+            rgba(0,0,0,.35) 45%,
+            rgba(0,0,0,.85) 100%
+        ),
+        linear-gradient(
+            rgba(0,8,20,.25),
+            rgba(0,3,12,.75)
+        );
+}
+
+/* =====================================================
+   EFECTO GRID
+===================================================== */
+
+.grid{
+    position:absolute;
+    inset:-50%;
+    z-index:2;
+    opacity:.22;
+
+    background-image:
+        linear-gradient(
+            rgba(0,234,255,.18) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0,234,255,.18) 1px,
+            transparent 1px
+        );
+
+    background-size:50px 50px;
+
+    transform:
+        perspective(500px)
+        rotateX(55deg);
+
+    animation:gridMove 7s linear infinite;
+}
+
+@keyframes gridMove{
+
+    from{
+        background-position:0 0;
+    }
+
+    to{
+        background-position:0 500px;
+    }
+
+}
+
+/* =====================================================
+   SCAN
+===================================================== */
+
+.scan{
+    position:absolute;
+    left:0;
+    top:-5px;
+    width:100%;
+    height:3px;
+
+    z-index:5;
+
+    background:#00eaff;
+
+    box-shadow:
+        0 0 10px #00eaff,
+        0 0 30px #00eaff;
+
+    animation:scanMove 5s linear infinite;
+}
+
+@keyframes scanMove{
+
+    from{
+        top:-5px;
+    }
+
+    to{
+        top:100%;
+    }
+
+}
+
+/* =====================================================
+   ESCUDO
+===================================================== */
+
+#schoolShield{
+
+    position:absolute;
+
+    top:25px;
+    right:30px;
+
+    width:115px;
+    height:115px;
+
+    object-fit:contain;
+
+    z-index:200;
+
+    filter:
+        drop-shadow(0 0 8px #00eaff)
+        drop-shadow(0 0 20px #00eaff);
+
+    animation:shieldFloat 3s ease-in-out infinite;
+
+}
+
+@keyframes shieldFloat{
+
+    0%,100%{
+        transform:translateY(0) rotate(0deg);
+    }
+
+    50%{
+        transform:translateY(-8px) rotate(2deg);
+    }
+
+}
+
+/* =====================================================
+   MENUS
+===================================================== */
+
+.screen{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:100;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:30px;
+
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.logo{
+
+    font-size:
+        clamp(55px,9vw,115px);
+
+    letter-spacing:
+        clamp(4px,1vw,12px);
+
+    font-weight:
+        900;
+
+    color:#00f7ff;
+
+    text-shadow:
+        0 0 5px #00f7ff,
+        0 0 15px #00eaff,
+        0 0 35px #008cff,
+        0 0 70px #008cff;
+
+    animation:
+        logoPulse 2s infinite alternate;
+
+}
+
+@keyframes logoPulse{
+
+    from{
+        transform:scale(1);
+        filter:brightness(1);
+    }
+
+    to{
+        transform:scale(1.03);
+        filter:brightness(1.4);
+    }
+
+}
+
+.subtitle{
+
+    margin-top:10px;
+
+    font-size:
+        clamp(18px,3vw,30px);
+
+    letter-spacing:4px;
+
+    color:#b5faff;
+
+    text-shadow:
+        0 0 10px #00eaff;
+
+}
+
+.tagline{
+
+    margin-top:20px;
+
+    color:#fff;
+
+    font-size:18px;
+
+    max-width:650px;
+
+    line-height:1.6;
+
+}
+
+.warning{
+
+    margin:25px 0;
+
+    padding:12px 25px;
+
+    border:1px solid #ff315f;
+
+    border-radius:10px;
+
+    color:#ff6687;
+
+    background:#350614aa;
+
+    box-shadow:
+        0 0 20px #ff174455;
+
+    animation:warningBlink 1.5s infinite;
+
+}
+
+@keyframes warningBlink{
+
+    50%{
+        opacity:.5;
+    }
+
+}
+
+/* =====================================================
+   BOTONES
+===================================================== */
+
+button{
+
+    border:0;
+
+    margin:8px;
+
+    padding:
+        15px 30px;
+
+    border-radius:12px;
+
+    color:#fff;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    background:
+        linear-gradient(
+            135deg,
+            #006eff,
+            #00d9ff
+        );
+
+    box-shadow:
+        0 0 15px #008cff77;
+
+    transition:
+        transform .2s,
+        box-shadow .2s;
+
+}
+
+button:hover{
+
+    transform:
+        translateY(-3px)
+        scale(1.05);
+
+    box-shadow:
+        0 0 30px #00eaff,
+        0 0 60px #008cff55;
+
+}
+
+button:active{
+
+    transform:scale(.95);
+
+}
+
+/* =====================================================
+   MUSICA
+===================================================== */
+
+#musicButton{
+
+    position:absolute;
+
+    bottom:20px;
+    left:20px;
+
+    z-index:300;
+
+    margin:0;
+
+    padding:
+        11px 18px;
+
+    font-size:14px;
+
+    background:#031421dd;
+
+    border:
+        1px solid #00eaff;
+
+}
+
+/* =====================================================
+   HUD
+===================================================== */
+
+#hud{
+
+    position:absolute;
+
+    top:15px;
+    left:15px;
+    right:15px;
+
+    z-index:50;
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+}
+
+.hudBox{
+
+    padding:
+        10px 18px;
+
+    background:
+        rgba(2,11,24,.9);
+
+    border:
+        1px solid #00eaff66;
+
+    border-radius:10px;
+
+    box-shadow:
+        0 0 12px #00eaff22;
+
+    font-weight:bold;
+
+}
+
+#score{
+    color:#ffd43b;
+}
+
+#combo{
+    color:#ff4dff;
+}
+
+#lives{
+    color:#ff5270;
+}
+
+#time{
+    color:#00eaff;
+}
+
+/* =====================================================
+   MISION
+===================================================== */
+
+#mission{
+
+    position:absolute;
+
+    top:75px;
+
+    width:100%;
+
+    text-align:center;
+
+    z-index:50;
+
+    color:#00eaff;
+
+    font-size:
+        clamp(18px,3vw,27px);
+
+    font-weight:bold;
+
+    text-shadow:
+        0 0 10px #00eaff;
+
+}
+
+/* =====================================================
+   CONTENIDO
+===================================================== */
+
+#content{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:20;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:
+        125px 20px 30px;
+
+}
+
+.panel{
+
+    width:95%;
+
+    max-width:900px;
+
+    max-height:75vh;
+
+    overflow:auto;
+
+    padding:30px;
+
+    border-radius:22px;
+
+    background:
+        rgba(2,12,25,.94);
+
+    border:
+        1px solid #00eaff77;
+
+    box-shadow:
+        0 0 35px #001f3f,
+        inset 0 0 30px #00eaff08;
+
+    text-align:center;
+
+}
+
+.panel h2{
+
+    color:#00eaff;
+
+    margin-bottom:15px;
+
+    font-size:
+        clamp(24px,4vw,36px);
+
+}
+
+.panel p{
+
+    color:#d7f7fa;
+
+    font-size:18px;
+
+    line-height:1.5;
+
+}
+
+/* =====================================================
+   PASSWORD
+===================================================== */
+
+.password{
+
+    width:90%;
+
+    margin:
+        20px auto;
+
+    display:block;
+
+    padding:16px;
+
+    border-radius:10px;
+
+    border:
+        2px solid #00eaff;
+
+    outline:0;
+
+    background:#010812;
+
+    color:#fff;
+
+    font-size:20px;
+
+}
+
+.password:focus{
+
+    box-shadow:
+        0 0 25px #00eaff66;
+
+}
+
+#strength{
+
+    width:80%;
+
+    height:17px;
+
+    margin:10px auto;
+
+    background:#16202b;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+}
+
+#strengthBar{
+
+    width:0%;
+
+    height:100%;
+
+    transition:.3s;
+
+}
+
+.requirements{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:8px;
+
+    margin:15px;
+
+}
+
+.req{
+
+    padding:9px;
+
+    border-radius:8px;
+
+    background:#141d27;
+
+}
+
+.req.ok{
+
+    background:#004d38;
+
+    color:#63ffc1;
+
+}
+
+/* =====================================================
+   OPCIONES
+===================================================== */
+
+.options{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:15px;
+
+    margin-top:25px;
+
+}
+
+.option{
+
+    padding:22px;
+
+    border:
+        2px solid #17415c;
+
+    border-radius:15px;
+
+    background:#061522;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+.option:hover{
+
+    transform:
+        translateY(-5px);
+
+    border-color:#00eaff;
+
+    box-shadow:
+        0 0 25px #00eaff44;
+
+}
+
+.option h3{
+
+    color:#00eaff;
+
+    margin-bottom:8px;
+
+}
+
+/* =====================================================
+   JEFE
+===================================================== */
+
+#boss{
+
+    font-size:100px;
+
+    margin:15px;
+
+    animation:
+        bossFloat 1s infinite alternate;
+
+}
+
+@keyframes bossFloat{
+
+    from{
+        transform:translateY(-8px);
+    }
+
+    to{
+        transform:translateY(8px);
+    }
+
+}
+
+#bossBar{
+
+    width:75%;
+
+    height:24px;
+
+    margin:15px auto;
+
+    border:
+        2px solid #ff1744;
+
+    border-radius:20px;
+
+    background:#25030b;
+
+    overflow:hidden;
+
+}
+
+#bossHealth{
+
+    width:100%;
+
+    height:100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff1744,
+            #ff758f
+        );
+
+    transition:.3s;
+
+}
+
+/* =====================================================
+   COMBO
+===================================================== */
+
+#comboMessage{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    transform:
+        translate(-50%,-50%);
+
+    z-index:80;
+
+    pointer-events:none;
+
+    font-size:
+        clamp(35px,6vw,65px);
+
+    font-weight:bold;
+
+    color:#ff4dff;
+
+    text-shadow:
+        0 0 25px #ff4dff;
+
+}
+
+/* =====================================================
+   RESULTADOS
+===================================================== */
+
+.bigScore{
+
+    font-size:
+        clamp(50px,9vw,80px);
+
+    color:#00f7ff;
+
+    margin:15px;
+
+    text-shadow:
+        0 0 25px #00eaff;
+
+}
+
+.rank{
+
+    font-size:
+        clamp(25px,4vw,40px);
+
+    color:#ffd43b;
+
+    margin:15px;
+
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:700px){
+
+    #schoolShield{
+
+        width:70px;
+        height:70px;
+
+        top:15px;
+        right:15px;
+
+    }
+
+    .options{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .requirements{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .panel{
+
+        padding:20px;
+
+    }
+
+    #content{
+
+        padding-top:120px;
+
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="game">
+
+<!-- =====================================================
+     FONDO
+===================================================== -->
+
+<img
+    id="background"
+    src="fondo.gif"
+    alt=""
+>
+
+<div id="backgroundDark"></div>
+
+<div class="grid"></div>
+
+<div class="scan"></div>
+
+
+<!-- =====================================================
+     ESCUDO
+===================================================== -->
+
+<img
+    id="schoolShield"
+    src="escudo.png"
+    alt="Escudo del colegio"
+>
+
+
+<!-- =====================================================
+     MUSICA
+===================================================== -->
+
+<audio
+    id="music"
+    loop
+    preload="auto"
+>
+
+    <source
+        src="raindance.mp3"
+        type="audio/mpeg"
+    >
+
+</audio>
+
+
+<!-- =====================================================
+     MENU
+===================================================== -->
+
+<div
+    id="menu"
+    class="screen"
+>
+
+    <h1 class="logo">
+        CYBER RUSH
+    </h1>
+
+    <div class="subtitle">
+        🛡️ DEFENSA TOTAL
+    </div>
+
+    <p class="tagline">
+
+        Conviértete en especialista en
+        seguridad informática.
+
+        <br>
+
+        Protege el sistema,
+        detecta amenazas y
+        derrota el ataque final.
+
+    </p>
+
+    <div class="warning">
+
+        ⚠️ ALERTA:
+        SISTEMA BAJO ATAQUE
+
+    </div>
+
+    <p>
+        🏆 RÉCORD:
+        <strong id="bestMenu">0</strong>
+    </p>
+
+    <div>
+
+        <button onclick="startGame()">
+            🚀 INICIAR MISIÓN
+        </button>
+
+        <button onclick="showInstructions()">
+            📖 CÓMO JUGAR
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     INSTRUCCIONES
+===================================================== -->
+
+<div
+    id="instructions"
+    class="screen hidden"
+>
+
+    <div class="panel">
+
+        <h2>
+            📖 MANUAL CYBER
+        </h2>
+
+        <br>
+
+        <p>
+            🔐 Crea contraseñas fuertes.
+        </p>
+
+        <br>
+
+        <p>
+            🎣 Detecta mensajes de phishing.
+        </p>
+
+        <br>
+
+        <p>
+            🛡️ Toma decisiones para proteger
+            el sistema.
+        </p>
+
+        <br>
+
+        <p>
+            👹 Derrota al atacante final.
+        </p>
+
+        <br>
+
+        <p>
+            🔥 Mantén tu combo para conseguir
+            más puntos.
+        </p>
+
+        <br>
+
+        <p>
+            ❤️ Tienes 3 vidas.
+        </p>
+
+        <br>
+
+        <button onclick="backMenu()">
+            ⬅️ VOLVER
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     HUD
+===================================================== -->
+
+<div
+    id="hud"
+    class="hidden"
+>
+
+    <div class="hudBox">
+        🏆
+        <span id="score">0</span>
+    </div>
+
+    <div class="hudBox">
+        🔥 x
+        <span id="combo">1</span>
+    </div>
+
+    <div class="hudBox">
+        ❤️
+        <span id="lives">3</span>
+    </div>
+
+    <div class="hudBox">
+        ⏱️
+        <span id="time">30</span>
+    </div>
+
+</div>
+
+
+<div
+    id="mission"
+    class="hidden"
+>
+    MISIÓN
+</div>
+
+
+<!-- =====================================================
+     CONTENIDO DEL JUEGO
+===================================================== -->
+
+<div
+    id="content"
+    class="hidden"
+>
+
+    <div
+        id="panel"
+        class="panel"
+    ></div>
+
+</div>
+
+
+<div id="comboMessage"></div>
+
+
+<!-- =====================================================
+     GAME OVER
+===================================================== -->
+
+<div
+    id="gameOver"
+    class="screen hidden"
+>
+
+    <h1
+        style="
+        color:#ff315f;
+        font-size:clamp(35px,6vw,60px);
+        "
+    >
+        💀 SISTEMA COMPROMETIDO
+    </h1>
+
+    <p>
+        Puntuación final:
+    </p>
+
+    <div
+        id="finalScore"
+        class="bigScore"
+    >
+        0
+    </div>
+
+    <div
+        id="finalRank"
+        class="rank"
+    >
+        NOVATO
+    </div>
+
+    <p id="recordMessage"></p>
+
+    <br>
+
+    <button onclick="startGame()">
+        🔄 REINTENTAR
+    </button>
+
+    <button onclick="backMenu()">
+        🏠 MENÚ
+    </button>
+
+</div>
+
+
+<!-- =====================================================
+     VICTORIA
+===================================================== -->
+
+<div
+    id="victory"
+    class="screen hidden"
+>
+
+    <h1 class="logo">
+        🏆 VICTORIA
+    </h1>
+
+    <p>
+        ¡HAS PROTEGIDO EL SISTEMA!
+    </p>
+
+    <div
+        id="victoryScore"
+        class="bigScore"
+    >
+        0
+    </div>
+
+    <div
+        id="victoryRank"
+        class="rank"
+    >
+        CYBER MASTER
+    </div>
+
+    <p id="victoryRecord"></p>
+
+    <br>
+
+    <button onclick="startGame()">
+        🔥 JUGAR OTRA VEZ
+    </button>
+
+    <button onclick="backMenu()">
+        🏠 MENÚ
+    </button>
+
+</div>
+
+
+<!-- =====================================================
+     BOTON MUSICA
+===================================================== -->
+
+<button
+    id="musicButton"
+    onclick="toggleMusic()"
+>
+    🎵 ACTIVAR MÚSICA
+</button>
+
+
+<script>
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+let score=0;
+let lives=3;
+let combo=1;
+let time=30;
+let mission=1;
+let bossHP=100;
+let running=false;
+
+let timerInterval=null;
+
+let audio=null;
+
+
+/* =====================================================
+   ELEMENTOS
+===================================================== */
+
+const menu=
+document.getElementById("menu");
+
+const instructions=
+document.getElementById("instructions");
+
+const hud=
+document.getElementById("hud");
+
+const content=
+document.getElementById("content");
+
+const panel=
+document.getElementById("panel");
+
+const missionText=
+document.getElementById("mission");
+
+const gameOver=
+document.getElementById("gameOver");
+
+const victory=
+document.getElementById("victory");
+
+const comboMessage=
+document.getElementById("comboMessage");
+
+const music=
+document.getElementById("music");
+
+const musicButton=
+document.getElementById("musicButton");
+
+
+/* =====================================================
+   RECORD
+===================================================== */
+
+let best=
+Number(
+    localStorage.getItem(
+        "cyberRushRecord"
+    )
+) || 0;
+
+document.getElementById(
+    "bestMenu"
+).textContent=best;
+
+
+/* =====================================================
+   AUDIO DE EFECTOS
+===================================================== */
+
+function initAudio(){
+
+    if(!audio){
+
+        const AudioContext=
+            window.AudioContext ||
+            window.webkitAudioContext;
+
+        if(AudioContext){
+
+            audio=
+                new AudioContext();
+
+        }
+
+    }
+
+    if(
+        audio &&
+        audio.state==="suspended"
+    ){
+
+        audio.resume();
+
+    }
+
+}
+
+
+function sound(
+    frequency,
+    duration=.1,
+    type="sine"
+){
+
+    if(!audio)return;
+
+    const oscillator=
+        audio.createOscillator();
+
+    const gain=
+        audio.createGain();
+
+    oscillator.type=type;
+
+    oscillator.frequency.value=
+        frequency;
+
+    gain.gain.setValueAtTime(
+        .15,
+        audio.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        .001,
+        audio.currentTime+
+        duration
+    );
+
+    oscillator.connect(gain);
+
+    gain.connect(
+        audio.destination
+    );
+
+    oscillator.start();
+
+    oscillator.stop(
+        audio.currentTime+
+        duration
+    );
+
+}
+
+
+/* =====================================================
+   MUSICA
+===================================================== */
+
+function startMusic(){
+
+    music.volume=.35;
+
+    music.play()
+    .then(function(){
+
+        musicButton.textContent=
+            "🔊 MÚSICA: ON";
+
+    })
+    .catch(function(){
+
+        musicButton.textContent=
+            "🎵 ACTIVAR MÚSICA";
+
+        alert(
+            "No se pudo reproducir la música.\n\n"+
+            "Asegúrate de que el archivo se llame:\n"+
+            "raindance.mp3\n\n"+
+            "y esté en la misma carpeta que:\n"+
+            "cyberrush.html"
+        );
+
+    });
+
+}
+
+
+function toggleMusic(){
+
+    if(music.paused){
+
+        startMusic();
+
+    }else{
+
+        music.pause();
+
+        musicButton.textContent=
+            "🎵 ACTIVAR MÚSICA";
+
+    }
+
+}
+
+
+/* =====================================================
+   INICIAR JUEGO
+===================================================== */
+
+function startGame(){
+
+    initAudio();
+
+    startMusic();
+
+    score=0;
+    lives=3;
+    combo=1;
+    mission=1;
+    running=true;
+
+    menu.classList.add(
+        "hidden"
+    );
+
+    instructions.classList.add(
+        "hidden"
+    );
+
+    gameOver.classList.add(
+        "hidden"
+    );
+
+    victory.classList.add(
+        "hidden"
+    );
+
+    hud.classList.remove(
+        "hidden"
+    );
+
+    content.classList.remove(
+        "hidden"
+    );
+
+    missionText.classList.remove(
+        "hidden"
+    );
+
+    updateHUD();
+
+    startMission1();
+
+}
+
+
+/* =====================================================
+   HUD
+===================================================== */
+
+function updateHUD(){
+
+    document.getElementById(
+        "score"
+    ).textContent=score;
+
+    document.getElementById(
+        "combo"
+    ).textContent=combo;
+
+    document.getElementById(
+        "lives"
+    ).textContent=lives;
+
+    document.getElementById(
+        "time"
+    ).textContent=time;
+
+}
+
+
+/* =====================================================
+   MISIÓN 1
+===================================================== */
+
+function startMission1(){
+
+    mission=1;
+
+    time=30;
+
+    missionText.textContent=
+        "🔐 MISIÓN 1 — FORTALEZA DE CONTRASEÑAS";
+
+    panel.innerHTML=`
+
+        <h2>
+            🔐 CREA UNA CONTRASEÑA SEGURA
+        </h2>
+
+        <p>
+            Protege el sistema creando una contraseña
+            que cumpla todos los requisitos.
+        </p>
+
+        <input
+            id="password"
+            class="password"
+            type="text"
+            placeholder="Escribe tu contraseña..."
+            oninput="checkPassword()"
+        >
+
+        <div id="strength">
+            <div id="strengthBar"></div>
+        </div>
+
+        <div class="requirements">
+
+            <div id="r1" class="req">
+                ❌ 8 caracteres
+            </div>
+
+            <div id="r2" class="req">
+                ❌ Mayúscula
+            </div>
+
+            <div id="r3" class="req">
+                ❌ Minúscula
+            </div>
+
+            <div id="r4" class="req">
+                ❌ Número
+            </div>
+
+            <div id="r5" class="req">
+                ❌ Símbolo
+            </div>
+
+        </div>
+
+        <button onclick="submitPassword()">
+            🛡️ PROTEGER SISTEMA
+        </button>
+
+    `;
+
+    startTimer();
+
+}
+
+
+/* =====================================================
+   ANALIZAR CONTRASEÑA
+===================================================== */
+
+function checkPassword(){
+
+    const p=
+        document.getElementById(
+            "password"
+        ).value;
+
+    const checks=[
+
+        p.length>=8,
+
+        /[A-Z]/.test(p),
+
+        /[a-z]/.test(p),
+
+        /[0-9]/.test(p),
+
+        /[^A-Za-z0-9]/.test(p)
+
+    ];
+
+    const names=[
+
+        "8 caracteres",
+        "Mayúscula",
+        "Minúscula",
+        "Número",
+        "Símbolo"
+
+    ];
+
+    for(
+        let i=0;
+        i<5;
+        i++
+    ){
+
+        const r=
+            document.getElementById(
+                "r"+(i+1)
+            );
+
+        if(checks[i]){
+
+            r.classList.add(
+                "ok"
+            );
+
+            r.textContent=
+                "✅ "+names[i];
+
+        }else{
+
+            r.classList.remove(
+                "ok"
+            );
+
+            r.textContent=
+                "❌ "+names[i];
+
+        }
+
+    }
+
+    const strength=
+        checks.filter(Boolean).length*20;
+
+    const bar=
+        document.getElementById(
+            "strengthBar"
+        );
+
+    bar.style.width=
+        strength+"%";
+
+    if(strength<40){
+
+        bar.style.background=
+            "#ff1744";
+
+    }else if(strength<80){
+
+        bar.style.background=
+            "#ffd43b";
+
+    }else{
+
+        bar.style.background=
+            "#00e676";
+
+    }
+
+}
+
+
+/* =====================================================
+   ENVIAR CONTRASEÑA
+===================================================== */
+
+function submitPassword(){
+
+    const p=
+        document.getElementById(
+            "password"
+        ).value;
+
+    const secure=
+
+        p.length>=8 &&
+
+        /[A-Z]/.test(p) &&
+
+        /[a-z]/.test(p) &&
+
+        /[0-9]/.test(p) &&
+
+        /[^A-Za-z0-9]/.test(p);
+
+    if(secure){
+
+        clearInterval(
+            timerInterval
+        );
+
+        success(600);
+
+        setTimeout(
+            startMission2,
+            800
+        );
+
+    }else{
+
+        mistake();
+
+    }
+
+}
+
+
+/* =====================================================
+   MISIÓN 2
+===================================================== */
+
+let phishingAnswer=false;
+
+function startMission2(){
+
+    mission=2;
+
+    time=25;
+
+    missionText.textContent=
+        "🎣 MISIÓN 2 — DETECTOR DE PHISHING";
+
+    panel.innerHTML=`
+
+        <h2>
+            🎣 DETECTA EL PHISHING
+        </h2>
+
+        <p>
+            Analiza el mensaje.
+            ¿Es seguro o intenta engañarte?
+        </p>
+
+        <div id="phishing"></div>
+
+        <div class="options">
+
+            <div
+                class="option"
+                onclick="answerPhishing(true)"
+            >
+
+                <h3>
+                    🔴 PHISHING
+                </h3>
+
+                <p>
+                    Es un intento de engaño.
+                </p>
+
+            </div>
+
+            <div
+                class="option"
+                onclick="answerPhishing(false)"
+            >
+
+                <h3>
+                    🟢 SEGURO
+                </h3>
+
+                <p>
+                    Parece legítimo.
+                </p>
+
+            </div>
+
+        </div>
+
+    `;
+
+    nextPhishing();
+
+    startTimer();
+
+}
+
+
+function nextPhishing(){
+
+    const data=[
+
+        [
+            "🚨 URGENTE: Tu cuenta será eliminada hoy. Haz clic aquí para verificar tu contraseña.",
+            true
+        ],
+
+        [
+            "🏫 La institución informa que mañana habrá clases en el horario habitual.",
+            false
+        ],
+
+        [
+            "🎁 ¡GANASTE UN PREMIO! Envía tu contraseña para reclamarlo.",
+            true
+        ],
+
+        [
+            "💻 El sistema informa que se realizará mantenimiento programado.",
+            false
+        ],
+
+        [
+            "⚠️ Tu cuenta tiene un problema. Introduce tus datos inmediatamente.",
+            true
+        ]
+
+    ];
+
+    const q=
+        data[
+            Math.floor(
+                Math.random()*data.length
+            )
+        ];
+
+    phishingAnswer=
+        q[1];
+
+    document.getElementById(
+        "phishing"
+    ).innerHTML=`
+
+        <div style="
+            margin:25px;
+            padding:25px;
+            background:#061522;
+            border:1px solid #00eaff;
+            border-radius:15px;
+        ">
+
+            <p style="
+                font-size:22px;
+            ">
+                ${q[0]}
+            </p>
+
+        </div>
+
+    `;
+
+}
+
+
+function answerPhishing(answer){
+
+    if(answer===phishingAnswer){
+
+        success(350);
+
+        nextPhishing();
+
+        if(score>=2000){
+
+            clearInterval(
+                timerInterval
+            );
+
+            setTimeout(
+                startMission3,
+                700
+            );
+
+        }
+
+    }else{
+
+        mistake();
+
+    }
+
+}
+
+
+/* =====================================================
+   MISIÓN 3
+===================================================== */
+
+function startMission3(){
+
+    mission=3;
+
+    time=25;
+
+    missionText.textContent=
+        "🛡️ MISIÓN 3 — PROTEGE EL SISTEMA";
+
+    panel.innerHTML=`
+
+        <h2>
+            🛡️ ELIGE LA MEJOR DEFENSA
+        </h2>
+
+        <p>
+            Alguien conecta un USB desconocido.
+            ¿Qué debería hacer?
+        </p>
+
+        <div class="options">
+
+            <div
+                class="option"
+                onclick="answerDefense(false)"
+            >
+
+                <h3>
+                    ❌ ABRIRLO
+                </h3>
+
+                <p>
+                    Revisar los archivos inmediatamente.
+                </p>
+
+            </div>
+
+            <div
+                class="option"
+                onclick="answerDefense(true)"
+            >
+
+                <h3>
+                    🛡️ ANALIZARLO
+                </h3>
+
+                <p>
+                    Escanearlo antes de abrir archivos.
+                </p>
+
+            </div>
+
+            <div
+                class="option"
+                onclick="answerDefense(false)"
+            >
+
+                <h3>
+                    📤 COMPARTIRLO
+                </h3>
+
+                <p>
+                    Conectarlo en otro equipo.
+                </p>
+
+            </div>
+
+            <div
+                class="option"
+                onclick="answerDefense(false)"
+            >
+
+                <h3>
+                    ⚡ EJECUTAR TODO
+                </h3>
+
+                <p>
+                    Abrir todos los archivos.
+                </p>
+
+            </div>
+
+        </div>
+
+    `;
+
+    startTimer();
+
+}
+
+
+function answerDefense(correct){
+
+    if(correct){
+
+        clearInterval(
+            timerInterval
+        );
+
+        success(500);
+
+        setTimeout(
+            startBoss,
+            800
+        );
+
+    }else{
+
+        mistake();
+
+    }
+
+}
+
+
+/* =====================================================
+   JEFE FINAL
+===================================================== */
+
+let bossCorrect=0;
+
+function startBoss(){
+
+    mission=4;
+
+    time=40;
+
+    bossHP=100;
+
+    missionText.textContent=
+        "👹 JEFE FINAL — CYBER ATTACK";
+
+    panel.innerHTML=`
+
+        <h2>
+            ⚠️ ATAQUE CRÍTICO
+        </h2>
+
+        <div id="boss">
+            👹
+        </div>
+
+        <div id="bossBar">
+
+            <div id="bossHealth"></div>
+
+        </div>
+
+        <p>
+            ¡El atacante intenta comprometer
+            el sistema!
+        </p>
+
+        <div id="bossQuestion"></div>
+
+    `;
+
+    nextBoss();
+
+    startTimer();
+
+}
+
+
+function nextBoss(){
+
+    const questions=[
+
+        [
+
+            "¿Qué ayuda a proteger una cuenta?",
+
+            [
+                "Compartir la contraseña",
+                "Activar autenticación de dos factores",
+                "Usar una contraseña simple",
+                "Desactivar las actualizaciones"
+            ],
+
+            1
+
+        ],
+
+        [
+
+            "¿Qué debes hacer con un enlace sospechoso?",
+
+            [
+                "Abrirlo",
+                "Compartirlo",
+                "Verificarlo antes de acceder",
+                "Introducir tus datos"
+            ],
+
+            2
+
+        ],
+
+        [
+
+            "¿Qué ayuda a proteger un computador?",
+
+            [
+                "Mantenerlo actualizado",
+                "Desactivar el antivirus",
+                "Instalar cualquier programa",
+                "Compartir las claves"
+            ],
+
+            0
+
+        ],
+
+        [
+
+            "¿Cuál es una buena práctica?",
+
+            [
+                "Usar la misma contraseña para todo",
+                "Utilizar contraseñas fuertes",
+                "Publicar tus contraseñas",
+                "Aceptar cualquier archivo"
+            ],
+
+            1
+
+        ]
+
+    ];
+
+    const q=
+        questions[
+            Math.floor(
+                Math.random()*
+                questions.length
+            )
+        ];
+
+    bossCorrect=
+        q[2];
+
+    let html=`
+
+        <h3 style="
+            margin:15px;
+        ">
+            ${q[0]}
+        </h3>
+
+        <div class="options">
+
+    `;
+
+    q[1].forEach(
+        function(answer,index){
+
+            html+=`
+
+                <div
+                    class="option"
+                    onclick="bossAnswer(${index})"
+                >
+
+                    ${answer}
+
+                </div>
+
+            `;
+
+        }
+    );
+
+    html+=`
+
+        </div>
+
+    `;
+
+    document.getElementById(
+        "bossQuestion"
+    ).innerHTML=html;
+
+}
+
+
+function bossAnswer(answer){
+
+    if(answer===bossCorrect){
+
+        bossHP-=25;
+
+        score+=
+            600*combo;
+
+        combo++;
+
+        if(combo>10){
+            combo=10;
+        }
+
+        document.getElementById(
+            "bossHealth"
+        ).style.width=
+            bossHP+"%";
+
+        sound(
+            900,
+            .12
+        );
+
+        showCombo();
+
+        updateHUD();
+
+        if(bossHP<=0){
+
+            clearInterval(
+                timerInterval
+            );
+
+            setTimeout(
+                victoryScreen,
+                700
+            );
+
+        }else{
+
+            nextBoss();
+
+        }
+
+    }else{
+
+        mistake();
+
+    }
+
+}
+
+
+/* =====================================================
+   ÉXITO
+===================================================== */
+
+function success(points){
+
+    score+=
+        points*combo;
+
+    combo++;
+
+    if(combo>10){
+        combo=10;
+    }
+
+    sound(
+        800,
+        .1
+    );
+
+    showCombo();
+
+    updateHUD();
+
+}
+
+
+/* =====================================================
+   COMBO
+===================================================== */
+
+function showCombo(){
+
+    if(combo>=3){
+
+        comboMessage.textContent=
+            "🔥 COMBO x"+combo;
+
+        setTimeout(
+            function(){
+
+                comboMessage.textContent="";
+
+            },
+            700
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   ERROR
+===================================================== */
+
+function mistake(){
+
+    lives--;
+
+    combo=1;
+
+    sound(
+        120,
+        .25,
+        "sawtooth"
+    );
+
+    updateHUD();
+
+    if(lives<=0){
+
+        endGame();
+
+    }
+
+}
+
+
+/* =====================================================
+   TEMPORIZADOR
+===================================================== */
+
+function startTimer(){
+
+    clearInterval(
+        timerInterval
+    );
+
+    updateHUD();
+
+    timerInterval=
+        setInterval(
+            function(){
+
+                if(!running){
+                    return;
+                }
+
+                time--;
+
+                updateHUD();
+
+                if(time<=0){
+
+                    clearInterval(
+                        timerInterval
+                    );
+
+                    mistake();
+
+                    if(!running){
+                        return;
+                    }
+
+                    if(mission===1){
+
+                        startMission1();
+
+                    }else if(mission===2){
+
+                        startMission2();
+
+                    }else if(mission===3){
+
+                        startMission3();
+
+                    }else if(mission===4){
+
+                        endGame();
+
+                    }
+
+                }
+
+            },
+            1000
+        );
+
+}
+
+
+/* =====================================================
+   RANGO
+===================================================== */
+
+function getRank(){
+
+    if(score>=15000)
+        return "👑 CYBER MASTER";
+
+    if(score>=10000)
+        return "🔴 EXPERTO";
+
+    if(score>=7000)
+        return "🟠 ESPECIALISTA";
+
+    if(score>=4000)
+        return "🟣 ANALISTA";
+
+    if(score>=2000)
+        return "🔵 APRENDIZ";
+
+    return "🟢 NOVATO";
+
+}
+
+
+/* =====================================================
+   VICTORIA
+===================================================== */
+
+function victoryScreen(){
+
+    running=false;
+
+    clearInterval(
+        timerInterval
+    );
+
+    let newRecord=false;
+
+    if(score>best){
+
+        best=score;
+
+        localStorage.setItem(
+            "cyberRushRecord",
+            best
+        );
+
+        newRecord=true;
+
+    }
+
+    document.getElementById(
+        "victoryScore"
+    ).textContent=score;
+
+    document.getElementById(
+        "victoryRank"
+    ).textContent=
+        getRank();
+
+    document.getElementById(
+        "victoryRecord"
+    ).textContent=
+
+        newRecord
+        ?
+        "🏆 ¡NUEVO RÉCORD!"
+        :
+        "🏆 Récord: "+best;
+
+    hud.classList.add(
+        "hidden"
+    );
+
+    content.classList.add(
+        "hidden"
+    );
+
+    missionText.classList.add(
+        "hidden"
+    );
+
+    victory.classList.remove(
+        "hidden"
+    );
+
+    sound(
+        600,
+        .15
+    );
+
+    setTimeout(
+        function(){
+
+            sound(
+                900,
+                .2
+            );
+
+        },
+        180
+    );
+
+}
+
+
+/* =====================================================
+   GAME OVER
+===================================================== */
+
+function endGame(){
+
+    running=false;
+
+    clearInterval(
+        timerInterval
+    );
+
+    let newRecord=false;
+
+    if(score>best){
+
+        best=score;
+
+        localStorage.setItem(
+            "cyberRushRecord",
+            best
+        );
+
+        newRecord=true;
+
+    }
+
+    document.getElementById(
+        "finalScore"
+    ).textContent=score;
+
+    document.getElementById(
+        "finalRank"
+    ).textContent=
+        getRank();
+
+    document.getElementById(
+        "recordMessage"
+    ).textContent=
+
+        newRecord
+        ?
+        "🏆 ¡NUEVO RÉCORD!"
+        :
+        "🏆 Récord: "+best;
+
+    hud.classList.add(
+        "hidden"
+    );
+
+    content.classList.add(
+        "hidden"
+    );
+
+    missionText.classList.add(
+        "hidden"
+    );
+
+    gameOver.classList.remove(
+        "hidden"
+    );
+
+}
+
+
+/* =====================================================
+   MENU
+===================================================== */
+
+function backMenu(){
+
+    running=false;
+
+    clearInterval(
+        timerInterval
+    );
+
+    gameOver.classList.add(
+        "hidden"
+    );
+
+    victory.classList.add(
+        "hidden"
+    );
+
+    instructions.classList.add(
+        "hidden"
+    );
+
+    hud.classList.add(
+        "hidden"
+    );
+
+    content.classList.add(
+        "hidden"
+    );
+
+    missionText.classList.add(
+        "hidden"
+    );
+
+    menu.classList.remove(
+        "hidden"
+    );
+
+    document.getElementById(
+        "bestMenu"
+    ).textContent=best;
+
+}
+
+
+/* =====================================================
+   INSTRUCCIONES
+===================================================== */
+
+function showInstructions(){
+
+    menu.classList.add(
+        "hidden"
+    );
+
+    instructions.classList.remove(
+        "hidden"
+    );
+
+}
+
+</script>
+
+</body>
+</html>
